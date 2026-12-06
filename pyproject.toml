@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "docprov-mcp"
+version = "0.1.0"
+description = "Deterministic PDF & Markdown citation provenance verification MCP server and CLI for RAG and AI agents"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+  { name = "afiffathin31", email = "afiffathin38@gmail.com" },
+]
+keywords = ["mcp", "rag", "citation", "provenance", "pdf", "verification", "ai-agents"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Topic :: Text Processing :: Indexing",
+]
+dependencies = [
+  "mcp>=1.2.0",
+  "pypdf>=5.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "ruff>=0.6.0",
+  "build>=1.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/afiffathin31/docprov-mcp"
+Repository = "https://github.com/afiffathin31/docprov-mcp"
+Issues = "https://github.com/afiffathin31/docprov-mcp/issues"
+
+[project.scripts]
+docprov = "docprov_mcp.cli:main"
+docprov-mcp = "docprov_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/docprov_mcp"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
